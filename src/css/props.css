@@ -1,0 +1,242 @@
+@import "style.css";
+
+/* --- WHITE THEME OVERRIDES --- */
+body {
+    background-color: #ffffff !important;
+    color: #121212 !important;
+}
+
+/* Header and navigation styling */
+.control-panel {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+}
+
+.logo {
+    color: #121212 !important;
+    text-shadow: 2px 2px 0px #e0e0e0 !important;
+}
+
+.logo-accent {
+    color: #d31010 !important;
+}
+
+.logo-href, .logo-href:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-link {
+    color: #555555 !important;
+}
+
+.nav-link:hover {
+    color: #121212 !important;
+    border-color: #121212 !important;
+    background: rgba(0, 0, 0, 0.05) !important;
+    box-shadow: none !important;
+}
+
+/* Footer styling */
+.live-feed-panel {
+    background-color: #ffffff !important;
+    border-top: 1px solid #e0e0e0 !important;
+    color: #121212 !important;
+}
+
+.feed-badge {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+}
+
+.ticker-content {
+    color: #333333 !important;
+}
+
+/* CRT overlay adjustment for white theme */
+.crt-overlay {
+    background: 
+        linear-gradient(rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.15) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02)) !important;
+    background-size: 100% 3px, 4px 100% !important;
+}
+
+/* Grid & Cards Container */
+.props-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 0 20px;
+    z-index: 10;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+
+/* Custom scrollbar for white theme */
+.props-container::-webkit-scrollbar {
+    width: 8px;
+}
+.props-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+.props-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+.props-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.props-title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: #121212;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+}
+
+.props-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+.prop-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+/* Card hover animation (dynamics) */
+.prop-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    border-color: #b0b0b0;
+}
+
+.prop-img-wrapper {
+    width: 100%;
+    aspect-ratio: 507 / 800; 
+    overflow: hidden;
+    background-color: #f9f9f9;
+}
+
+.prop-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.prop-card:hover .prop-img {
+    transform: scale(1.06);
+}
+
+.prop-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.prop-name {
+    font-family: var(--font-console);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #121212;
+    margin: 0;
+}
+
+.prop-price {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: #d31010;
+    letter-spacing: 1px;
+}
+
+/* --- MODAL POPUP LIGHT THEME STYLES --- */
+.prop-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.prop-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.prop-modal-content {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    color: #121212;
+}
+
+.prop-modal-overlay.active .prop-modal-content {
+    transform: scale(1);
+}
+
+.prop-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s ease;
+    line-height: 1;
+    outline: none;
+}
+
+.prop-modal-close:hover {
+    color: #d31010;
+}
+
+.modal-title {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: #121212;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.modal-description {
+    font-family: var(--font-console);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+}

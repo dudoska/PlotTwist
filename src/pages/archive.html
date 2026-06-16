@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlotTwist — Генератор непредсказуемых сценариев</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/archive.css">
+</head>
+<body>
+<div class="crt-overlay crt-flicker"></div>
+
+<header class="control-panel">
+    <div class="brand-container">
+        <a class="logo-href" href="/"><h1 class="logo">PLOT<span class="logo-accent">TWIST</span></h1></a>
+    </div>
+    <nav class="director-nav">
+        <a href="/cliff" class="nav-link">Cliff</a>
+        <a href="/archive" class="nav-link">The Archive</a>
+        <a href="/props" class="nav-link">Props</a>
+    </nav>
+</header>
+
+<main class="theater-stage">
+    <div style="display: none;">
+        <span id="typewriter-output"></span>
+        <button id="plot-twist-trigger"></button>
+        <div id="mission-container"></div>
+        <div id="scenario-output"></div>
+    </div>
+
+    <div class="archive-container">
+        <h1 class="archive-title">АРХИВ ЗАДАНИЙ</h1>
+        <div id="archive-grid" class="archive-grid">
+            <p style="grid-column: 1/-1; text-align: center; color: var(--color-newspaper-text); opacity: 0.6; font-family: var(--font-console);">Синхронизация с базой данных...</p>
+        </div>
+    </div>
+</main>
+
+<footer class="live-feed-panel">
+    <div class="feed-badge">LIVE CHAOS</div>
+    <div class="ticker-viewport">
+        <div id="live-ticker-text" class="ticker-content">Ожидание подключения к спутникам и анализа городских камер...</div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+
+<script src="../js/archive.js"></script>
+</body>
+</html>

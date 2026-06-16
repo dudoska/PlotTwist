@@ -1,0 +1,465 @@
+/* ==========================================================================
+   PLOT-TWIST: GLOBAL VARIABLES & RESET
+   ========================================================================== */
+:root {
+    /* Колористика  */
+    --color-void-bg: #121212;
+    --color-newspaper-text: #e8e6d9;
+    --color-red-alert: #d31010;
+    --color-red-deep: #7a0b0b;
+    --color-hazard-yellow: #f8cc00;
+    --color-dark-accent: #222222;
+
+    /* Типографика  */
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-console: 'Courier Prime', monospace;
+
+    /* Размеры и тени */
+    --shadow-heavy: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+    --glow-yellow: 0 0 15px rgba(248, 204, 0, 0.4);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-void-bg);
+    color: var(--color-newspaper-text);
+    font-family: var(--font-console);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================================================
+   CRT MONITOR EMULATION (ЭЛТ-фильтр и сканлайны)
+   ========================================================================== */
+/* Многослойный градиент для создания сетки пикселей  */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background:
+            linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%),
+            linear-gradient(90deg, rgba(255, 0, 0, 0.08), rgba(0, 255, 0, 0.03), rgba(0, 0, 255, 0.08));
+    background-size: 100% 3px, 4px 100%;
+    z-index: 9999;
+    pointer-events: none; /* Пропускаем клики сквозь фильтр  */
+}
+
+/* Эффект нестабильного питания и мерцания [9, 10] */
+.crt-flicker::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+    animation: crt-flicker 0.15s infinite;
+}
+
+@keyframes crt-flicker {
+    0%   { opacity: 0.1; }
+    5%   { opacity: 0.02; }
+    10%  { opacity: 0.15; }
+    20%  { opacity: 0.05; }
+    30%  { opacity: 0.1; }
+    40%  { opacity: 0.2; }
+    100% { opacity: 0.12; }
+}
+
+/* ==========================================================================
+   DIRECTOR'S CONTROL PANEL (Навигация)
+   ========================================================================== */
+.control-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: linear-gradient(to bottom, #1a1a1a, transparent);
+    border-bottom: 1px dashed #444;
+    z-index: 10;
+}
+
+.brand-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    line-height: 1;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0px var(--color-red-deep);
+}
+
+.logo-accent {
+    color: var(--color-red-alert);
+}
+
+.slogan {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    margin-top: 5px;
+}
+
+.director-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    color: var(--color-hazard-yellow);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    border-color: var(--color-hazard-yellow);
+    background: rgba(248, 204, 0, 0.1);
+    box-shadow: var(--glow-yellow);
+}
+
+/* ==========================================================================
+   THEATER STAGE & TYPEWRITER
+   ========================================================================== */
+.theater-stage {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    padding: 0 20px;
+}
+
+.typewriter-console {
+    max-width: 700px;
+    min-height: 80px;
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.blink {
+    animation: blink-caret 1s step-end infinite; /* Резкое мигание  */
+}
+
+@keyframes blink-caret {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   THE GIANT RED BUTTON & HAZARD ZONES
+   ========================================================================== */
+.chaos-generator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Индустриальные диагональные полосы  */
+.hazard-stripe-top,.hazard-stripe-bottom {
+    width: 400px;
+    height: 12px;
+    background: repeating-linear-gradient(
+            45deg,
+            var(--color-hazard-yellow),
+            var(--color-hazard-yellow) 15px,
+            #000 15px,
+            #000 30px
+    );
+    border: 2px solid var(--color-dark-accent);
+}
+
+.btn-red-alert {
+    background-color: var(--color-red-alert);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 3px;
+    width: 320px;
+    height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 25px 0;
+    border: 6px solid #ff4444;
+    border-radius: 50%; /* Квадратная кнопка со скругленными углами */
+    cursor: pointer;
+    box-shadow:
+            0 20px 0 var(--color-red-deep),
+            0 30px 40px rgba(0,0,0,0.8),
+            inset 0 10px 20px rgba(255,255,255,0.2);
+    transition: transform 0.1s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow 0.1s cubic-bezier(0.4, 0.0, 0.2, 1);
+    outline: none;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+/* Физика нажатия: кнопка уходит вниз, тень уменьшается */
+.btn-red-alert:active {
+    transform: translateY(15px);
+    box-shadow:
+            0 5px 0 var(--color-red-deep),
+            0 15px 20px rgba(0,0,0,0.9),
+            inset 0 5px 10px rgba(255,255,255,0.1);
+}
+
+/* Состояние деактивации после нажатия */
+.btn-red-alert:disabled {
+    cursor: not-allowed;
+    filter: grayscale(0.4) brightness(0.7);
+    transform: translateY(15px);
+    box-shadow: 0 5px 0 var(--color-red-deep);
+}
+
+/* ==========================================================================
+   35MM FILM STRIP (Анимация выдачи задания)
+   ========================================================================== */
+.film-strip-wrapper {
+    margin-top: 40px;
+    width: 650px;
+    background-color: #050505;
+    border: 1px solid #333;
+    box-shadow: var(--shadow-heavy);
+    transform-origin: top center;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Генерация перфорации кинопленки через радиальные градиенты  */
+.film-perforations {
+    height: 25px;
+    width: 100%;
+    background-image: radial-gradient(circle, var(--color-void-bg) 6px, transparent 7px);
+    background-size: 30px 25px;
+    background-repeat: repeat-x;
+    border-top: 1px solid #111;
+    border-bottom: 1px solid #111;
+}
+
+.film-frame {
+    background-color: #d8d6c4; /* Позитив пленки */
+    color: #1a1a1a;
+    padding: 30px 40px;
+    text-align: center;
+}
+
+.scene-marker {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    border-bottom: 3px solid #1a1a1a;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.mission-content {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.typewriter-text {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.timer-wrapper {
+    margin-top: 30px;
+    background: #111;
+    color: var(--color-red-alert);
+    padding: 10px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.timer-label {
+    display: block;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.digital-timer {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   LIVE CHAOS TICKER (Бегущая строка)
+   ========================================================================== */
+.live-feed-panel {
+    height: 45px;
+    background-color: #000;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    z-index: 10;
+}
+
+.feed-badge {
+    background-color: var(--color-red-alert);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    padding: 0 20px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    z-index: 2;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.8);
+}
+
+.ticker-viewport {
+    flex-grow: 1;
+    overflow: hidden;
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.ticker-content {
+    position: absolute;
+    white-space: nowrap;
+    color: var(--color-hazard-yellow);
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (Адаптация под мобильные устройства)
+   ========================================================================== */
+@media (max-width: 768px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        /* На мобильных устройствах контент может не поместиться в один экран,
+           поэтому разрешаем вертикальный скроллинг, блокируя горизонтальный */
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .control-panel {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .brand-container {
+        align-items: center;
+        text-align: center;
+    }
+
+    .logo {
+        font-size: 2.8rem;
+    }
+
+    .director-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-link {
+        font-size: 1.1rem;
+        padding: 2px 5px;
+    }
+
+    .theater-stage {
+        padding: 20px 10px;
+        justify-content: flex-start;
+        margin-top: 20px;
+    }
+
+    .typewriter-console {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+
+    /* Уменьшаем квадратную кнопку для мобильных экранов */
+    .btn-red-alert {
+        width: 260px;
+        height: 260px;
+        font-size: 2rem;
+        padding: 20px;
+        border-radius: 50%;
+    }
+
+    /* Адаптируем ширину предупреждающих лент */
+    .hazard-stripe-top,.hazard-stripe-bottom {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* Адаптируем блок с кинопленкой */
+    .film-strip-wrapper {
+        width: 95%;
+        max-width: 650px;
+        margin-top: 30px;
+    }
+
+    .film-frame {
+        padding: 20px 15px;
+    }
+
+    .scene-marker {
+        font-size: 1.5rem;
+    }
+
+    .typewriter-text {
+        font-size: 1rem;
+    }
+
+    .digital-timer {
+        font-size: 2rem;
+    }
+
+    /* Перестраиваем бегущую строку для мобилок */
+    .live-feed-panel {
+        height: auto;
+        min-height: 45px;
+        flex-direction: column;
+        padding-bottom: 5px;
+    }
+
+    .feed-badge {
+        width: 100%;
+        justify-content: center;
+        font-size: 1rem;
+        height: 35px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+    }
+
+    .ticker-viewport {
+        height: 30px;
+        width: 100%;
+    }
+
+    .ticker-content {
+        font-size: 0.9rem;
+        top: 5px;
+    }
+}

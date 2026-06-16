@@ -1,0 +1,15 @@
+{
+  "name": "PlotTwist",
+  "version": "0.0.1",
+  "description": "The World's First \"Generator of Unpredictable Life Scenarios\"",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "private": true,
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
